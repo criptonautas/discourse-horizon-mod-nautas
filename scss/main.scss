@@ -2,7 +2,9 @@
 // Base & root variables
 // -----------------------------------------------------------------------
 html {
-  font-size: 23px;
+  // 23px from 1643px wide, scaling down to the tablet's 18px (mobile-stuff.scss): a flat
+  // 23px was far too big on narrower desktops (1280–1440px laptops).
+  font-size: clamp(18px, 1.4vw, 23px);
   // stylelint-disable-next-line property-no-vendor-prefix -- iOS Safari only reads the prefixed one
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
