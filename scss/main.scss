@@ -274,8 +274,8 @@ body.category .navigation-controls,
   display: none;
 }
 
-// Hiding voice chats sidebar for a while
-.sidebar-section-wrapper[data-section-name="voice-rooms"] {
+// Live (voice rooms) plugin section: linked by hand elsewhere in the sidebar
+.sidebar-section-wrapper[data-section-name="live-rooms"] {
   display: none;
 }
 
@@ -2671,4 +2671,34 @@ blockquote .discourse-automation {
 // instead of Horizon's --accent-color, which is the palette's tertiary.
 .btn-primary {
   --accent-color: var(--cn-btn);
+}
+
+// Toggles ([details]) in posts read as a section heading, not a flat grey bar. The
+// padding moves from the box to the summary so the whole heading row is clickable.
+.cooked details:not(.elided),
+.d-editor-preview details:not(.elided) {
+  padding-block: 0;
+
+  &[open] {
+    padding-bottom: 0.75rem;
+  }
+
+  > summary {
+    padding-block: 0.85rem;
+    font-size: var(--font-up-1);
+    font-weight: 600;
+    line-height: var(--line-height-medium);
+    color: var(--primary);
+
+    > p {
+      padding-block: 0;
+    }
+
+    &::before {
+      margin-right: 0.5em;
+      font-size: 0.65em;
+      vertical-align: 0.2em;
+      color: var(--primary-medium);
+    }
+  }
 }
