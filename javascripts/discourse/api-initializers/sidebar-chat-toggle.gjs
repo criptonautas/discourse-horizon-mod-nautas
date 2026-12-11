@@ -15,11 +15,32 @@ import ChatHeaderIconUnreadIndicator from "discourse/plugins/chat/discourse/comp
 class SidebarChatToggle extends Component {
   @service appEvents;
   @service chat;
+  @service chatChannelsManager;
   @service chatStateManager;
   @service currentUser;
+  @service discovery;
   @service header;
   @service router;
   @service sidebarState;
+
+  // On a category (or one of its topics) with its own chat channel, the button opens
+  // that channel; a subcategory without one falls back to its parent's. Only channels
+  // the client already knows: those the user follows, or all public ones for anonymous.
+  get categoryChannel() {
+    const category = this.router.currentRouteName?.startsWith("topic.")
+      ? this.router.currentRoute.attributes?.category
+      : this.discovery.category;
+    if (!category) {
+      return;
+    }
+    const channels = this.chatChannelsManager.channels.filter(
+      (channel) => channel.isCategoryChannel
+    );
+    return [category.id, category.parent_category_id]
+      .filter(Boolean)
+      .map((id) => channels.find((channel) => channel.chatableId === id))
+      .find(Boolean);
+  }
 
   get inAiPanel() {
     return this.sidebarState.isCurrentPanel("ai-conversations");
@@ -76,9 +97,14 @@ class SidebarChatToggle extends Component {
       if (this.chatStateManager.isDrawerPreferred) {
         this.chatStateManager.prefersDrawer();
       }
-      this.router.transitionTo(
-        this.chatStateManager.lastKnownChatURL || "/chat"
-      );
+      const channel = this.categoryChannel;
+      if (channel) {
+        this.router.transitionTo("chat.channel", ...channel.routeModels);
+      } else {
+        this.router.transitionTo(
+          this.chatStateManager.lastKnownChatURL || "/chat"
+        );
+      }
     }
   }
 
