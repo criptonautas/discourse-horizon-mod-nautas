@@ -268,6 +268,12 @@ body.f-nav-hidden:not(.archetype-regular,
     background: transparent;
   }
 
+  // The navbar left the flow for the header row, so the chat doesn't make room for it;
+  // the plugin's offset kept a gap of its height under the composer.
+  .chat-channel {
+    --chat-header-offset: 0px;
+  }
+
   // The open sidebar shares the header's layer; the navbar would print over it.
   &:has(.hamburger-panel) .c-routes .c-navbar-container {
     visibility: hidden;

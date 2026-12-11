@@ -141,8 +141,10 @@ body {
   gap: var(--main-grid-gap);
 }
 
+// Chat: columns only. A row gap put 9px under the chat (before the composer's empty
+// grid row), and the page scrolled.
 body.has-sidebar-page.has-full-page-chat #main-outlet-wrapper {
-  column-gap: var(--main-grid-gap);
+  gap: 0 var(--main-grid-gap);
   background-color: var(--background-color);
 }
 
@@ -152,7 +154,7 @@ body.has-full-page-chat:not(.has-sidebar-page) {
   }
 
   #main-outlet-wrapper {
-    gap: var(--main-grid-gap);
+    gap: 0 var(--main-grid-gap);
 
     @include viewport.until(lg) {
       gap: 0;
@@ -514,6 +516,15 @@ body.category .navigation-controls,
   padding: 0.5rem var(--space-2) 0;
   background: var(--d-sidebar-background);
 
+  // Core's .sidebar-panel-header__row, with its hidden toggle (chat-sidebar-back.gjs)
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+
+  &__spacer {
+    visibility: hidden;
+  }
+
   // The phone's dropdown already pads its sections on the sides.
   .sidebar-hamburger-dropdown & {
     padding-inline: 0;
@@ -536,8 +547,15 @@ body.category .navigation-controls,
   }
 }
 
-// [EXPERIMENTAL] Padding to chat header (pairing with custom top nav padding)
+// Air above the chat's top bar (pairing with the custom top nav padding). Added to
+// the plugin's content offset too (the admin banner's), so the chat still fits the screen.
 @media (width >=40rem) {
+  .full-page-chat {
+    --chat-content-offset: calc(
+      var(--admin-onboarding-banner-height, 0px) + 0.75rem
+    );
+  }
+
   .full-page-chat .c-navbar-container {
     margin-top: 0.75rem;
   }
@@ -963,9 +981,16 @@ body:not(.horizon-advanced-composer) {
 padding: 0.4em 0 0.08em 0.4em;
 } */
 
+// The chat's top bar is taller than the plugin's (45px, 56px on phones). The plugin
+// sizes the chat as the screen minus this variable, so the height goes through it:
+// set on .c-navbar alone, the chat overflowed the screen by the difference.
+html:root {
+  --chat-header-offset: 2.75rem;
+}
+
 .c-navbar {
   align-items: center;
-  height: 2.75rem;
+  height: var(--chat-header-offset);
 }
 
 .chat-message-separator-date .chat-message-separator__text-container {
@@ -974,6 +999,12 @@ padding: 0.4em 0 0.08em 0.4em;
 
 .chat-composer__wrapper {
   padding: var(--space-3) 0 env(safe-area-inset-bottom) 0;
+
+  // The f-nav bar below already covers the phone's safe area; a second one under
+  // the composer only separated the two.
+  html.footer-nav-visible.has-full-page-chat & {
+    padding-bottom: 0;
+  }
 }
 
 .chat-channel-divider {

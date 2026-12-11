@@ -4,6 +4,7 @@ import { service } from "@ember/service";
 import BackToForum from "discourse/components/sidebar/back-to-forum";
 import { apiInitializer } from "discourse/lib/api";
 import getURL from "discourse/lib/get-url";
+import DButton from "discourse/ui-kit/d-button";
 
 // Full-page chat and the AI bot had no "back" at the top left, unlike docs, profile and
 // admin: the same link, on phones too (their sidebar is the hamburger dropdown there).
@@ -51,6 +52,15 @@ class SidebarBack extends Component {
     {{#if this.href}}
       <div class="chat-sidebar-back">
         <BackToForum @href={{this.href}} />
+        {{! Core's row pairs "back" with this button, whose baseline places it; a hidden
+        copy gives our row the same height and position. }}
+        <DButton
+          class="btn-transparent sidebar-toggle-all-sections chat-sidebar-back__spacer"
+          @icon="angles-up"
+          @disabled={{true}}
+          aria-hidden="true"
+          tabindex="-1"
+        />
       </div>
     {{/if}}
   </template>
