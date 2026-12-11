@@ -13,23 +13,23 @@ en:
     cta: "Get in"
     nautas:
       title: "Available for nautas"
-      message: "This section unlocks at @nautas ghetto. Take part in the community, or get a ticket with a subscription."
+      message: "This section unlocks at the @nautas level. Take part in the community, or get a ticket with a subscription."
     traders:
       title: "Available for traders"
-      message: "This section is reserved for @traders ghetto. It unlocks with sustained participation, or with a ticket (monthly subscription)."
+      message: "This section is reserved for the @traders level. It unlocks with sustained participation, or with a ticket (monthly subscription)."
   category_back: "Back"
   ai_thumbs_down: "Not helpful"
   podium_note: "Each one receives 3% of our total paid subscriptions (in Monero)."
   category_intros:
     ghettos:
-      title: "ghettos"
-      description: "Discover ghettos by earning karma and completing challenges."
+      title: "levels"
+      description: "Discover levels by earning karma and completing challenges."
     retos:
       title: "challenges"
-      description: "Complete challenges and unlock our ghettos."
+      description: "Complete challenges and unlock our levels."
     karma:
       title: "karma"
-      description: "Monthly score based on contributions — unlocks ghettos and sections."
+      description: "Monthly score based on contributions — unlocks levels and sections."
     costumbres:
       title: "customs"
       description: "Who we are and how we relate to each other."

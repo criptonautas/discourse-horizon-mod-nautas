@@ -131,7 +131,7 @@ hidden still shows up in the post.
 
 ### Markup and assets
 
-- `common/after_header.html` — custom category banners (ghettos, retos, karma, costumbres).
+- `common/after_header.html` — custom category banners (niveles, retos, karma, costumbres).
 - `common/header.html` — Plausible analytics.
 - `common/head_tag.html` — inside the blog's comments iframe, follows the blog's
   light/dark theme and reports the thread height. The blog half is

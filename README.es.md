@@ -132,7 +132,7 @@ marcada y después oculta igual aparece en el post.
 
 ### Marcado y recursos
 
-- `common/after_header.html`: banners de categoría personalizados (ghettos, retos, karma, costumbres).
+- `common/after_header.html`: banners de categoría personalizados (niveles, retos, karma, costumbres).
 - `common/header.html`: analítica Plausible.
 - `common/head_tag.html`: dentro del iframe de comentarios del blog, sigue el tema
   claro/oscuro del blog e informa la altura del hilo. La otra mitad está en
