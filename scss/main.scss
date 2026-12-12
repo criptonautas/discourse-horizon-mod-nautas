@@ -1544,6 +1544,18 @@ tbody tr {
   padding: 0.3rem 0;
 }
 
+// Docs sections: no guide line, the terms start under the section's caret, the
+// room the line and its indent took goes to the term (meta's docs do the same).
+.discourse-docs-sidebar-panel .sidebar-section-content::before {
+  display: none;
+}
+
+.discourse-docs-sidebar-panel
+  .sidebar-section-link-wrapper
+  .sidebar-section-link.docs-sidebar-nav-link {
+  padding-left: 0.3rem;
+}
+
 body.doc-simple-mode .topic-post[data-post-number="1"] .cooked {
   padding-top: revert-rule;
 }
