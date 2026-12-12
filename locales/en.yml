@@ -18,6 +18,9 @@ en:
       title: "Available for traders"
       message: "This section is reserved for the @traders level. It unlocks with sustained participation, or with a ticket (monthly subscription)."
   category_back: "Back"
+  social_cards:
+    view_redlib: "view on Redlib"
+    view_twitter: "view on Twitter"
   ai_thumbs_down: "Not helpful"
   podium_note: "Each one receives 3% of our total paid subscriptions (in Monero)."
   category_intros:

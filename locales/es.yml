@@ -18,6 +18,9 @@ es:
       title: "Disponible para traders"
       message: "Sector dedicado para @traders. Se desbloquea con participación sostenida o a través de un ticket (suscripción mensual)."
   category_back: "Volver"
+  social_cards:
+    view_redlib: "ver en Redlib"
+    view_twitter: "ver en Twitter"
   ai_thumbs_down: "No me sirvió"
   podium_note: "Cada puesto recibe 3% del total de suscripciones (en Monero)."
   category_intros:
