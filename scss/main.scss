@@ -1550,7 +1550,9 @@ tbody tr {
   display: none;
 }
 
-.discourse-docs-sidebar-panel
+// #main: the docs plugin's own indent rule outweighs the panel's classes alone.
+#main
+  .discourse-docs-sidebar-panel
   .sidebar-section-link-wrapper
   .sidebar-section-link.docs-sidebar-nav-link {
   padding-left: 0.3rem;
