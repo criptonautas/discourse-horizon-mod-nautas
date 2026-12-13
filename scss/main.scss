@@ -2417,66 +2417,98 @@ font-size: var(--font-up-1);
   position: unset;
 }
 
-// Style the anonist (IA Bot) main chat page
-body.has-ai-conversations-sidebar
-  .ai-bot-conversations
-  .agent-llm-selector__selection-wrapper
-  label {
-  display: none;
-}
+// The anonist (AI bot) start page: one column, the input's width, for everything under
+// the title — agent, input, what it can do, disclaimer — on one type scale.
+body.has-ai-conversations-sidebar .ai-bot-conversations {
+  --input-max-width: 40rem;
 
-body.has-ai-conversations-sidebar .ai-bot-conversations__input-container {
-  width: 70%;
-  flex-direction: column-reverse;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
-@include viewport.until(sm) {
-  body.has-ai-conversations-sidebar .ai-bot-conversations__input-container {
-    width: 100% !important;
-    height: 4rem;
+  &__content-wrapper {
+    gap: var(--space-5);
+    padding-inline: var(--space-4);
   }
-}
 
-body.has-ai-conversations-sidebar
-  .ai-bot-conversations__input-wrapper
-  #ai-bot-conversations-input {
-  padding-left: 0.5rem;
-}
+  &__title {
+    font-size: var(--font-up-3);
+  }
 
-body.has-ai-conversations-sidebar
-  .ai-bot-conversations
-  .agent-llm-selector__selection-wrapper
-  .name {
-  text-transform: uppercase;
-  font-size: var(--font-up-1);
-}
+  // Agent above the input (column-reverse), both as wide as the column
+  &__input-container {
+    width: 100%;
+    max-width: var(--input-max-width);
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
 
-body.has-ai-conversations-sidebar
-  .ai-bot-conversations
-  .agent-llm-selector
-  .btn {
-  background-color: var(--primary-50);
-  font-weight: bold;
-  padding: 0.55rem 0.85rem;
-  border-radius: var(--d-border-radius-large);
-}
+  &__input-wrapper {
+    border-radius: var(--d-border-radius-large);
 
-body.has-ai-conversations-sidebar .ai-bot-conversations__input-wrapper {
-  border-radius: 1rem;
-}
+    #ai-bot-conversations-input {
+      padding-left: var(--space-2);
+    }
+  }
 
-body.has-ai-conversations-sidebar
-  .ai-bot-conversations
-  .agent-llm-selector
-  .btn:hover,
-body.has-ai-conversations-sidebar
-  .ai-bot-conversations
-  .agent-llm-selector
-  .btn:focus {
-  background: unset;
+  // The agent's name reads like the chat's bar title: small caps-like label, not a heading
+  .agent-llm-selector {
+    justify-content: center;
+
+    &__selection-wrapper label {
+      display: none;
+    }
+
+    .btn {
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--d-border-radius-large);
+      background-color: var(--primary-50);
+      font-weight: bold;
+
+      &:hover,
+      &:focus {
+        background: unset;
+      }
+    }
+
+    .name {
+      font-family: var(--heading-font-family);
+      font-size: var(--font-down-1);
+      text-transform: uppercase;
+    }
+  }
+
+  // ai-conversations-hints.gjs renders above the input; this puts it below, after any
+  // attached files and before the disclaimer.
+  .ai-conversations-hints {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+    max-width: var(--input-max-width);
+    font-size: var(--font-down-1);
+    line-height: var(--line-height-large);
+    color: var(--primary-high);
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      margin: 0;
+      padding-left: 1.25em;
+    }
+  }
+
+  .ai-disclaimer {
+    order: 2;
+    width: 100%;
+    max-width: var(--input-max-width);
+    font-size: var(--font-down-2);
+    color: var(--primary-medium);
+  }
+
+  .ai-bot-conversations__uploads-container {
+    width: 100%;
+    max-width: var(--input-max-width);
+  }
 }
 
 // Re-enable good styling (composer-redesign core experiment)

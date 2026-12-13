@@ -36,6 +36,11 @@ en:
     costumbres:
       title: "customs"
       description: "Who we are and how we relate to each other."
+  ai_conversations_hints:
+    write: "Paste a text of yours before posting it → I give it back improved."
+    links: "Send me loose links → I put together a forum draft with them."
+    ask: "Questions about crypto or trading → I answer with stories from the forum, nothing made up. I also search Mushin (our internal database) and the Internet, and answer from curated links."
+    chart: 'A chart to analyze → I do technical analysis, exclusive to <a href="https://comunidad.criptonautas.co/groups/traders">@traders</a> and <a href="https://comunidad.criptonautas.co/groups/agoristas">@agoristas</a>.'
   chart_fullscreen:
     open: "View fullscreen"
     close: "Close"

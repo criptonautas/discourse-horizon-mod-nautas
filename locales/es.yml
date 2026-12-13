@@ -36,6 +36,11 @@ es:
     costumbres:
       title: "Costumbres"
       description: "Quiénes somos y cómo nos relacionamos."
+  ai_conversations_hints:
+    write: "Me copias un texto tuyo antes de publicarlo → lo devuelvo mejorado."
+    links: "Me envías links sueltos → te armo un borrador para el foro con ellos."
+    ask: "Preguntas sobre cripto o trading → respondo con historias del foro, nada inventado. También busco en Mushin (nuestra base de datos interna), Internet y respondo desde enlaces curados."
+    chart: 'Gráfico para analizar → hago análisis técnico, exclusivo para <a href="https://comunidad.criptonautas.co/groups/traders">@traders</a> y <a href="https://comunidad.criptonautas.co/groups/agoristas">@agoristas</a>.'
   chart_fullscreen:
     open: "Ver en pantalla completa"
     close: "Cerrar"
