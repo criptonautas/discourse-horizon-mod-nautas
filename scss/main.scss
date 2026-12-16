@@ -1015,6 +1015,26 @@ html:root {
   height: 2.75rem;
 }
 
+// Closed groups' channels: the shield takes the channel icon's place. Core pins a lock
+// badge half outside the icon's corner (right: -0.5rem) on a 0.5rem disc; our duotone
+// shield is wider than the disc and 20% see-through, so it read as shifted right with
+// the channel's own icon showing behind it.
+.chat-channel-icon.--icon:has(.chat-channel-icon__restricted-category-icon) {
+  > :not(.chat-channel-icon__restricted-category-icon) {
+    display: none;
+  }
+
+  .chat-channel-icon__restricted-category-icon {
+    position: static;
+    width: 1em;
+    height: 1em;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+  }
+}
+
 .c-footer__item .d-button-label {
   display: none;
 }
