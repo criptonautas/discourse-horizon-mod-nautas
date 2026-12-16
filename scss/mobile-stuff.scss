@@ -31,21 +31,12 @@ body.f-nav-hidden:not(.has-full-page-chat) .f-nav {
 // 1px solid var(--primary-low): the line Discourse uses for content borders
 // (--content-border-color) and f-nav's own stylesheet uses on its top edge.
 
-// Not on lists: their sticky bar draws its own line right below, which made two.
+// Not on lists with their bar on top: it draws its own line right below, which made two.
+// With f-nav the bar sits over it instead, as a card (f-nav-for-mobile-nautas).
 @include viewport.until(sm) {
-  body:not(:has(.list-controls)) .d-header {
+  body:is(:not(:has(.list-controls)), :has(.f-nav)) .d-header {
     border-bottom: 1px solid var(--primary-low);
   }
-}
-
-// f-nav's stylesheet drops border-top (and the safe-area padding) whenever it
-// toggles body.f-nav-hidden, while our transform:none pin above keeps the bar
-// on screen. Re-assert both; html/body out-specifies the component's
-// `body.f-nav-hidden .f-nav` reset regardless of CSS source order.
-html body .f-nav,
-html body.f-nav-hidden .f-nav {
-  border-top: 1px solid var(--primary-low);
-  padding-bottom: env(safe-area-inset-bottom);
 }
 
 // --- f-nav never covers page-bottom elements ------------------------------
@@ -56,9 +47,7 @@ html body.f-nav-hidden .f-nav {
 
 // Document end (footer + last outlet rows) scrolls clear of the bar.
 body:has(.f-nav):not(.hide-nav-in-topic, .has-full-page-chat) {
-  padding-bottom: calc(
-    var(--f-nav-height, 3.66em) + env(safe-area-inset-bottom)
-  );
+  padding-bottom: var(--f-nav-space);
 }
 
 // Bottom-anchored topic widgets stay lifted above the bar, regardless of
@@ -69,12 +58,12 @@ html body:has(.f-nav):not(.hide-nav-in-topic, .has-full-page-chat) {
   #topic-progress-wrapper:not(.docked),
   .topic-navigation.with-topic-progress,
   div.with-topic-progress.ember-view.topic-navigation {
-    bottom: calc(var(--f-nav-height, 3.66em) + env(safe-area-inset-bottom));
+    bottom: var(--f-nav-space);
   }
 
   #reply-control.draft,
   #reply-control.saving {
-    transform: translateY(calc(var(--f-nav-height, 3.66em) * -1));
+    transform: translateY(calc(var(--f-nav-space) * -1));
   }
 }
 

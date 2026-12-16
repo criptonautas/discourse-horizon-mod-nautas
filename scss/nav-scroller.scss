@@ -310,3 +310,30 @@ body:not(.navigation-topics) {
     display: none;
   }
 }
+
+// On phones with f-nav the bar is a floating card over the tabs
+// (f-nav-for-mobile-nautas): the card is the frame, so the views drop theirs, the
+// current one outlined in the accent like a selected category card, and the menus open
+// upward, away from the screen's bottom edge.
+@include viewport.until(sm) {
+  body:has(.f-nav) .list-controls {
+    .navigation-container .nav-pills > li > a {
+      border-color: transparent;
+      background: transparent;
+      color: var(--primary-high);
+    }
+
+    .navigation-container .nav-pills > li > a:hover,
+    .navigation-container .nav-pills > li > a.active,
+    .navigation-container .nav-pills > li.active > a {
+      border-color: var(--accent-color) !important;
+      background: transparent !important;
+      color: var(--accent-color) !important;
+    }
+
+    .select-kit > .select-kit-body {
+      top: auto;
+      bottom: 100%;
+    }
+  }
+}
