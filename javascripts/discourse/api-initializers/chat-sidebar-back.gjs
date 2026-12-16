@@ -1,10 +1,19 @@
 import Component from "@glimmer/component";
+import { tracked } from "@glimmer/tracking";
 import { getOwner } from "@ember/owner";
 import { service } from "@ember/service";
 import BackToForum from "discourse/components/sidebar/back-to-forum";
 import { apiInitializer } from "discourse/lib/api";
 import getURL from "discourse/lib/get-url";
 import DButton from "discourse/ui-kit/d-button";
+
+// The last page that was neither chat nor the bot. Each plugin keeps its own "back"
+// URL, and each took the other for the forum: chat → bot → back led to chat, whose
+// back led to the bot. This one skips both, so either back leaves to the forum.
+class ForumURL {
+  @tracked url = null;
+}
+const forumURL = new ForumURL();
 
 // Full-page chat and the AI bot had no "back" at the top left, unlike docs, profile and
 // admin: the same link, on phones too (their sidebar is the hamburger dropdown there).
@@ -40,11 +49,8 @@ class SidebarBack extends Component {
   }
 
   get href() {
-    if (this.inChat) {
-      return this.chatStateManager.lastKnownAppURL || getURL("/");
-    }
-    if (this.inBot) {
-      return getURL(this.aiManager.lastKnownAppURL || "/");
+    if (this.inChat || this.inBot) {
+      return getURL(forumURL.url || "/");
     }
   }
 
@@ -67,5 +73,20 @@ class SidebarBack extends Component {
 }
 
 export default apiInitializer((api) => {
+  // discourse-ai marks bot pages (its route and bot PMs) on routeDidChange, which runs
+  // before page:changed, so the class is already there.
+  api.onPageChange((url) => {
+    const inBot = document.body.classList.contains(
+      "has-ai-conversations-sidebar"
+    );
+    if (
+      !inBot &&
+      !url.startsWith("/chat") &&
+      !url.startsWith("/discourse-ai")
+    ) {
+      forumURL.url = url;
+    }
+  });
+
   api.renderInOutlet("before-sidebar-sections", SidebarBack);
 });

@@ -299,3 +299,14 @@ body.f-nav-hidden:not(.archetype-regular,
     margin-bottom: 0;
   }
 }
+
+// Direct messages under the public channels (chat-dms-below-channels.gjs): a label like
+// the sidebar's section headers, since core's .chat-channel-divider is hidden.
+.chat-dms-below-channels__title {
+  margin: var(--space-6) 0 var(--space-2);
+  padding-inline: var(--space-4);
+  font-size: var(--font-down-1);
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--primary-medium);
+}
