@@ -2437,30 +2437,48 @@ font-size: var(--font-up-1);
   position: unset;
 }
 
-// The anonist (AI bot) start page: one column, the input's width, for everything under
-// the title — agent, input, what it can do, disclaimer — on one type scale.
-body.has-ai-conversations-sidebar .ai-bot-conversations {
-  --input-max-width: 40rem;
+// The anonist (AI bot) start page: one column, the input's width, in this order: title,
+// agent, input, attached files, what it can do, disclaimer. discourse-ai nests the agent
+// and the disclaimer in one row inside the input's container, so both wrappers dissolve
+// (display: contents) and `order` lays everything out as one column.
+body.has-ai-conversations-sidebar.ai-bot-conversations-page
+  .ai-bot-conversations {
+  --input-max-width: 44rem;
+
+  // As tall as its content: a fixed height cut the hints off on phones
+  height: auto;
+  min-height: calc(100dvh - var(--header-offset) - 5em);
 
   &__content-wrapper {
     gap: var(--space-5);
-    padding-inline: var(--space-4);
+    padding: var(--space-8) var(--space-4);
+
+    @include viewport.until(sm) {
+      justify-content: flex-start;
+      padding-block: var(--space-6);
+    }
+
+    > * {
+      width: 100%;
+      max-width: var(--input-max-width);
+    }
   }
 
   &__title {
+    order: 0;
     font-size: var(--font-up-3);
+    text-align: center;
   }
 
-  // Agent above the input (column-reverse), both as wide as the column
-  &__input-container {
-    width: 100%;
-    max-width: var(--input-max-width);
-    flex-direction: column-reverse;
-    align-items: stretch;
-    gap: var(--space-3);
+  &__input-container,
+  &__controls {
+    display: contents;
   }
 
   &__input-wrapper {
+    order: 2;
+    width: 100%;
+    max-width: var(--input-max-width);
     border-radius: var(--d-border-radius-large);
 
     #ai-bot-conversations-input {
@@ -2470,6 +2488,7 @@ body.has-ai-conversations-sidebar .ai-bot-conversations {
 
   // The agent's name reads like the chat's bar title: small caps-like label, not a heading
   .agent-llm-selector {
+    order: 1;
     justify-content: center;
 
     &__selection-wrapper label {
@@ -2495,39 +2514,47 @@ body.has-ai-conversations-sidebar .ai-bot-conversations {
     }
   }
 
-  // ai-conversations-hints.gjs renders above the input; this puts it below, after any
-  // attached files and before the disclaimer.
+  .ai-bot-conversations__uploads-container {
+    order: 3;
+  }
+
+  // ai-conversations-hints.gjs renders above the input; this puts it below
   .ai-conversations-hints {
-    order: 1;
+    order: 4;
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
-    width: 100%;
-    max-width: var(--input-max-width);
-    font-size: var(--font-down-1);
+    gap: var(--space-4);
+    padding-top: var(--space-2);
+    font-size: var(--font-0);
     line-height: var(--line-height-large);
     color: var(--primary-high);
+
+    @include viewport.until(sm) {
+      font-size: var(--font-down-1);
+    }
 
     ul {
       display: flex;
       flex-direction: column;
-      gap: var(--space-1);
+      gap: var(--space-2);
       margin: 0;
       padding-left: 1.25em;
     }
   }
 
+  // Core's own width rules for it (80%, max-content in the agent's row) step aside
   .ai-disclaimer {
-    order: 2;
+    order: 5;
+    flex: none;
     width: 100%;
     max-width: var(--input-max-width);
-    font-size: var(--font-down-2);
+    font-size: var(--font-down-1);
+    text-align: center;
     color: var(--primary-medium);
-  }
 
-  .ai-bot-conversations__uploads-container {
-    width: 100%;
-    max-width: var(--input-max-width);
+    @include viewport.until(sm) {
+      font-size: var(--font-down-2);
+    }
   }
 }
 
