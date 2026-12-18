@@ -2464,6 +2464,9 @@ body.has-ai-conversations-sidebar.ai-bot-conversations-page
 
   &__title {
     order: 0;
+
+    // Core lifts it 6em for "optical centering": with the hints below, under the header
+    margin-top: 0;
     font-size: var(--font-up-3);
     text-align: center;
   }
@@ -2488,6 +2491,11 @@ body.has-ai-conversations-sidebar.ai-bot-conversations-page
   .agent-llm-selector {
     order: 1;
     justify-content: center;
+
+    // The agents' list shows names only: their descriptions are the hints below
+    .select-kit-row .desc {
+      display: none;
+    }
 
     &__selection-wrapper label {
       display: none;
