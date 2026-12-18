@@ -531,11 +531,6 @@ body.category .navigation-controls,
   }
 }
 
-// Fix padding in search chat button on sidebar
-.sidebar-section-link-wrapper [data-list-item-name="chat-search"] {
-  padding-top: 0.25rem;
-}
-
 // Chat search first in the chat sidebar, above threads and the channel lists. The
 // sections are a flex column on desktop; the phone's dropdown gets one here too.
 .sidebar-sections:has(> [data-section-name="chat-search"]) {
@@ -2450,8 +2445,11 @@ body.has-ai-conversations-sidebar.ai-bot-conversations-page
   min-height: calc(100dvh - var(--header-offset) - 5em);
 
   &__content-wrapper {
+    // Centred while it fits; taller than the screen, it starts at the top instead of
+    // spilling over it, under the header (plain `center` overflows both ways)
+    justify-content: safe center;
     gap: var(--space-5);
-    padding: var(--space-8) var(--space-4);
+    padding: var(--space-6) var(--space-4);
 
     @include viewport.until(sm) {
       justify-content: flex-start;
