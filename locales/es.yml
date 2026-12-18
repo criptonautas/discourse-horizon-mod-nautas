@@ -36,11 +36,22 @@ es:
     costumbres:
       title: "Costumbres"
       description: "Quiénes somos y cómo nos relacionamos."
+  # One block per discourse-ai agent, by its id (Admin → AI → Agents, in the edit
+  # page's address); one line per bullet. An agent without a block shows its description.
   ai_conversations_hints:
-    write: "Me copias un texto tuyo antes de publicarlo → lo devuelvo mejorado."
-    links: "Me envías links sueltos → te armo un borrador para el foro con ellos."
-    ask: "Preguntas sobre cripto o trading → respondo con historias del foro, nada inventado. También busco en Mushin (nuestra base de datos interna), Internet y respondo desde enlaces curados."
-    chart: 'Gráfico para analizar → hago análisis técnico, exclusivo para <a href="https://comunidad.criptonautas.co/groups/traders">@traders</a> y <a href="https://comunidad.criptonautas.co/groups/agoristas">@agoristas</a>.'
+    agents:
+      "5":
+        "1": "Me copias un texto tuyo antes de publicarlo → lo devuelvo mejorado."
+        "2": "Me envías links sueltos → te armo un borrador para el foro con ellos."
+        "3": "Preguntas sobre cripto o trading → respondo con historias del foro, nada inventado. También busco en Mushin (nuestra base de datos interna), Internet y respondo desde enlaces curados."
+        "4": 'Gráfico para analizar → hago análisis técnico, exclusivo para <a href="https://comunidad.criptonautas.co/groups/traders">@traders</a> y <a href="https://comunidad.criptonautas.co/groups/agoristas">@agoristas</a>.'
+      "25":
+        "1": "Me describes la imagen que necesitas → la genero lista para publicar."
+        "2": "Me envías una imagen → la edito: recorte, fondo, estilo o texto."
+      "21":
+        "1": "Dudas sobre cómo usar el foro → te explico paso a paso."
+        "2": "Me pasas el link de una publicación → la evalúo: claridad, categoría y tono."
+        "3": "Un borrador antes de publicarlo → te sugiero ajustes para que encaje con nuestras costumbres."
   chart_fullscreen:
     open: "Ver en pantalla completa"
     close: "Cerrar"

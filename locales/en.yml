@@ -36,11 +36,22 @@ en:
     costumbres:
       title: "customs"
       description: "Who we are and how we relate to each other."
+  # One block per discourse-ai agent, by its id (Admin → AI → Agents, in the edit
+  # page's address); one line per bullet. An agent without a block shows its description.
   ai_conversations_hints:
-    write: "Paste a text of yours before posting it → I give it back improved."
-    links: "Send me loose links → I put together a forum draft with them."
-    ask: "Questions about crypto or trading → I answer with stories from the forum, nothing made up. I also search Mushin (our internal database) and the Internet, and answer from curated links."
-    chart: 'A chart to analyze → I do technical analysis, exclusive to <a href="https://comunidad.criptonautas.co/groups/traders">@traders</a> and <a href="https://comunidad.criptonautas.co/groups/agoristas">@agoristas</a>.'
+    agents:
+      "5":
+        "1": "Paste a text of yours before posting it → I give it back improved."
+        "2": "Send me loose links → I put together a forum draft with them."
+        "3": "Questions about crypto or trading → I answer with stories from the forum, nothing made up. I also search Mushin (our internal database) and the Internet, and answer from curated links."
+        "4": 'A chart to analyze → I do technical analysis, exclusive to <a href="https://comunidad.criptonautas.co/groups/traders">@traders</a> and <a href="https://comunidad.criptonautas.co/groups/agoristas">@agoristas</a>.'
+      "25":
+        "1": "Describe the image you need → I generate it ready to post."
+        "2": "Send me an image → I edit it: crop, background, style or text."
+      "21":
+        "1": "Questions about using the forum → I walk you through it step by step."
+        "2": "Send me a post's link → I review it: clarity, category and tone."
+        "3": "A draft before posting it → I suggest changes so it fits our customs."
   chart_fullscreen:
     open: "View fullscreen"
     close: "Close"
