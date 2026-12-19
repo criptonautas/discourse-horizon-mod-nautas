@@ -54,7 +54,11 @@ export default apiInitializer((api) => {
         // `value` may be a TrustedHTML wrapper; the template re-wraps a string.
         const html = value?.toString();
 
-        if (!html?.includes("kg-callout-card")) {
+        // Blog imports can also end in an indented "</div></div>", cooked as
+        // a code block of bare tags: dropped, there is nothing to read in it.
+        const strayDivs =
+          html?.includes("<pre><code>") && html.includes("&lt;/div&gt;");
+        if (!html?.includes("kg-callout-card") && !strayDivs) {
           return value;
         }
 
@@ -64,6 +68,11 @@ export default apiInitializer((api) => {
         doc
           .querySelectorAll(".kg-callout-card")
           .forEach((card) => rewriteCard(card, doc));
+        doc.querySelectorAll("pre").forEach((pre) => {
+          if (/^(\s*<\/?div[^>]*>)+\s*$/.test(pre.textContent)) {
+            pre.remove();
+          }
+        });
 
         return doc.body.innerHTML;
       }
