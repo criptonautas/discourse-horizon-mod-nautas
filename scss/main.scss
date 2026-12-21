@@ -1523,6 +1523,19 @@ color: unset !important;
   order: 6;
 }
 
+// Agoristas before traders; anons and nautas stay ahead, the rest keep their order.
+.badge-grouping:has(h2#anons) {
+  order: -3;
+}
+
+.badge-grouping:has(h2#nautas) {
+  order: -2;
+}
+
+.badge-grouping:has(h2#agoristas) {
+  order: -1;
+}
+
 .badge-grant-info {
   display: none;
 }

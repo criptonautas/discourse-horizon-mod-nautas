@@ -82,6 +82,12 @@ body.has-ai-conversations-sidebar {
   .discourse-reactions-actions .discourse-reactions-secondary-actions {
     display: none !important;
   }
+
+  // After a thumbs down the plugin shows the -1 emoji in the like button's place, a
+  // second thumbs down next to ours.
+  .discourse-reactions-reaction-button:has(img[alt=":-1"]) {
+    display: none;
+  }
 }
 
 // AI artifacts embedded without a frame (data-ai-artifact-seamless): core caps every
