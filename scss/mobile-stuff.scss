@@ -21,6 +21,11 @@ body.f-nav-hidden:not(.has-full-page-chat) .f-nav {
   transform: none !important;
 }
 
+// ...nor the fade behind it
+body.f-nav-hidden:has(.f-nav):not(.has-full-page-chat)::after {
+  opacity: 1;
+}
+
 // The compose tab in the accent colour, as new topic (pencil) or reply (f-nav fork)
 .f-nav .d-icon-pencil,
 .f-nav .d-icon-reply {

@@ -320,7 +320,7 @@ body:not(.navigation-topics) {
     .navigation-container .nav-pills > li > a {
       border-color: transparent;
       background: transparent;
-      color: var(--primary-high);
+      color: var(--primary-very-high);
     }
 
     .navigation-container .nav-pills > li > a:hover,
@@ -329,6 +329,11 @@ body:not(.navigation-topics) {
       border-color: var(--accent-color) !important;
       background: transparent !important;
       color: var(--accent-color) !important;
+    }
+
+    .navigation-container .btn-default .d-icon,
+    .navigation-container .select-kit-header .d-icon {
+      color: var(--primary-high);
     }
 
     .select-kit > .select-kit-body {
