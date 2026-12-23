@@ -254,20 +254,25 @@ body:not(.has-full-page-chat, .wizard) {
   }
 }
 
-// Sidebar new topic full width button, in line with the chat button under it
-.sidebar-new-topic-button__wrapper {
-  margin: var(--space-2) var(--space-2) 0;
-  width: calc(100% - var(--space-2) * 2) !important;
-
-  // Horizon's scroll fade would wash over the chat button, which has its own
-  &:has(~ .sidebar-chat-toggle--top)::after {
+// "New topic" lives in the list's bar, last, after the excerpts/gists switch: in the
+// sidebar it stacked with the chat button. Horizon does the opposite from md up. Phones
+// have it in f-nav; without that bar the sidebar's stays, as theirs is hidden.
+@include viewport.from(sm) {
+  .sidebar-new-topic-button__wrapper {
     display: none;
   }
 
-  .sidebar-hamburger-dropdown & {
-    margin-inline: 0;
-    width: 100% !important;
+  .horizon-new-topic-button-enabled
+    .list-controls
+    .navigation-controls
+    .topic-create-button__combo {
+    display: flex;
+    order: 1;
   }
+}
+
+body:has(.f-nav) .sidebar-new-topic-button__wrapper {
+  display: none;
 }
 
 .sidebar-wrapper .sidebar-sections {
@@ -515,7 +520,7 @@ body.category .navigation-controls,
 }
 
 // On top of the forum and bot sidebars: outlined in the accent, so it stands out from the
-// links without competing with the solid "new topic" above it. As wide as the footer.
+// links without competing with the solid "new topic" of the lists. As wide as the footer.
 .sidebar-chat-toggle.sidebar-chat-toggle--top {
   flex: none;
   box-sizing: border-box;
@@ -2726,7 +2731,7 @@ body.has-ai-conversations-sidebar.ai-bot-conversations-page
 }
 
 // Hide top navbar on coaching/events
-.category-feedback-coaching .ct-nav-scroller {
+.category-feedback-coaching .horizontal-overflow-nav {
   display: none;
 }
 

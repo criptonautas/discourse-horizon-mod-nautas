@@ -24,7 +24,7 @@ instálalo junto a este.
 | `topic.scss` | Anchos máximos del tema y ancho del cuerpo (ancho completo, sin línea de tiempo lateral y sin el resto del tema bajo el título — categoría y etiquetas, datos y menú del post, botones del pie, temas sugeridos — cuando el post envuelve su contenido en `[wrap=full-screen]…[/wrap]`) |
 | `_topic-list.scss` | Densidad de la lista de temas, marcador de última visita en docs, etiquetas ocultas en listas |
 | `categories-view.scss` | Cajas de categorías y cabeceras de título |
-| `nav-scroller.scss` | Franja desplazable de navegación de temas con flechas mínimas fuera de las píldoras, por encima de los posts que recorre; mantiene glosario/wiki fuera de las listas de categorías y etiquetas |
+| `nav-scroller.scss` | Aspecto de píldoras para la navegación de temas, sobre el scroller y las flechas del núcleo; mantiene glosario/wiki fuera de las listas de categorías y etiquetas |
 | `mermaid.scss` | Los diagramas Mermaid se ajustan al ancho del post en lugar de su tamaño intrínseco |
 | `ai-bot.scss` | Pulgar arriba/abajo en lugar de me gusta/reportar dentro de las conversaciones con el bot de IA, sin selector de reacciones ni contadores; los artifacts de IA sin marco ocupan toda la altura del embed en vez de desplazarse dentro de un marco de 1000px |
 | `mobile-stuff.scss` | Tamaños de fuente adaptables, fondos de la barra lateral, categorías de docs en móvil, una sola fila arriba con un solo "volver" en el chat a página completa |
@@ -80,11 +80,6 @@ marcada y después oculta igual aparece en el post.
 - **`checklist-strike.js`**: tacha la etiqueta de un `[x]` marcado en línea (plugin de listas de verificación del núcleo)
   envolviéndola en el propio `span.chcklst-stroked` del núcleo. El CSS solo no puede: la etiqueta
   es un nodo de texto suelto y las líneas van separadas por `<br>` dentro de un mismo párrafo.
-- **`nav-scroller.js`**: envuelve `#navigation-bar` en un scroller horizontal con flechas
-  en los bordes (navegación de temas estilo YouTube), integrado desde el componente independiente "youtube style menu
-  scrollable" para que ambos dejen de pelear por `.navigation-container` y por el
-  transformer `navigation-bar-dropdown-mode`. **Desinstala ese componente** después de
-  desplegar este. Estilos en `scss/nav-scroller.scss`.
 - **`user-nav-sidebar.js`**: mantiene el panel lateral de usuario en los perfiles, que el
   núcleo eliminó (discourse#47995): registra el panel de `lib/user-nav-sidebar.js`, el código
   del núcleo más "borradores" en la sección de perfil, y lo activa en las rutas de usuario.

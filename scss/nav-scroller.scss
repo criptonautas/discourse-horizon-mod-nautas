@@ -1,19 +1,9 @@
-// YouTube-style scrollable topic navigation.
-//
-// Merged in from the standalone "youtube style menu scrollable" component: both it and
-// this theme styled .navigation-container and both registered the
-// navigation-bar-dropdown-mode transformer, so the two fought over the same strip on
-// every change. Uninstall that component after deploying this.
-//
-// Paired with javascripts/discourse/api-initializers/nav-scroller.js.
+// Topic navigation: a strip of pills that scrolls sideways, with core's own scroller and
+// arrows (DHorizontalOverflowNav, discourse#48123).
 .navigation-container {
   min-width: 0;
 
-  // One row, at every width. The pills scroll horizontally inside .ct-nav-scroller, so
-  // nothing here needs a second line: without this the bar is free to wrap and the
-  // breadcrumbs or the pills drop below, which is the two-line header. main.scss sets
-  // the same nowrap from sm up; this covers phones, where Horizon's own layout wants
-  // .category-breadcrumb on its own line — a layout the scroller replaces.
+  // One row, at every width: the pills scroll, so nothing here needs a second line
   flex-wrap: nowrap;
 }
 
@@ -63,21 +53,6 @@
   .navigation-container .category-breadcrumb .select-kit > .select-kit-body {
     min-width: min(18rem, 90vw);
   }
-}
-
-// Wrapper injected by the initializer. A flex row: arrow, strip, arrow.
-.ct-nav-scroller {
-  display: flex;
-
-  // Breathing room between an arrow and the pills beside it, now that it no longer
-  // sits on top of them.
-  gap: 0.4rem;
-
-  // Shrinkable, and capped so the pills never claim the whole bar: the breadcrumbs
-  // and the solved/tag selectors need their share of the row.
-  flex: 1 1 auto;
-  min-width: 0;
-  max-width: 100%;
 }
 
 // #navigation-bar is the .nav-pills element and the scrolling container.
@@ -138,74 +113,14 @@
   font-weight: var(--d-sidebar-active-font-weight);
 }
 
-// Scroll arrows: plain chevrons flanking the strip, OUTSIDE the pills.
-//
-// They used to be `position: absolute` at the scroller's edges, which laid them over
-// the first and last pill — a pill you could read but not click, and the arrow itself
-// read as floating junk on top of the bar. In the flow they take a slot of their own at
-// either end instead. `order` is what puts the left one first: the initializer appends
-// both arrows after the strip, so DOM order alone would put them both on the right.
-//
-// The gradient fades that used to sit on ::after went with the overlap — there is
-// nothing left to fade between.
-.ct-nav-arrow {
-  flex: 0 0 auto;
-
-  // Centred on its own, NOT through align-items on .ct-nav-scroller: the strip must
-  // keep the default stretch, because the pills' `height: 100%` resolves against
-  // #navigation-bar — centring the row shrank the strip to its text and the pills
-  // with it.
-  align-self: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  // Minimal: no fill, no shadow, just the chevron; a soft fill only on hover.
-  width: 1.75rem;
-  height: 1.75rem;
-  padding: 0;
-  border: 0;
-  border-radius: var(--d-border-radius);
-  background: transparent;
-  color: var(--primary-medium);
-  cursor: pointer;
-
-  // The chevron is two borders of a rotated square, not a ‹ › glyph: a glyph sits on
-  // the font's baseline and never centres in the button.
-  &::before {
-    content: "";
-    width: 0.45rem;
-    height: 0.45rem;
-    border-top: 2px solid currentcolor;
-    border-right: 2px solid currentcolor;
-    transform: translateX(-15%) rotate(45deg);
-  }
-}
-
-.ct-nav-arrow-left {
-  order: -1;
-
-  &::before {
-    transform: translateX(15%) rotate(-135deg);
-  }
-}
-
-.ct-nav-arrow:hover {
-  background: var(--primary-very-low);
-  color: var(--primary);
-}
-
-// display, not the visibility/opacity pair this used to use: in the flow a
-// hidden-but-present arrow still holds its slot, so a strip that does not even overflow
-// would give up both ends of the bar to two invisible buttons. Hiding an arrow only ever
-// gives the strip MORE room, so this settles instead of flip-flopping.
-.ct-nav-arrow.is-hidden {
-  display: none;
+// Core's arrows cover the pills under them with this colour: the bar's, not the cards'
+.navigation-container .d-overflow-controls {
+  --fade-color: var(--d-content-background);
 }
 
 // Swipe-only on phones and small tablets: no room for arrows over the pills.
 @include viewport.until(md) {
-  .ct-nav-arrow {
+  .navigation-container .d-overflow-controls__btn {
     display: none;
   }
 }
@@ -222,6 +137,7 @@
     display: flex !important;
     flex-flow: row nowrap !important;
     justify-content: flex-start !important;
+    align-items: center; // the pills are shorter than the row here
     width: 100%;
     max-width: 100%;
     min-width: 0;

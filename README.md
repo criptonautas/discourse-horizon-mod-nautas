@@ -24,7 +24,7 @@ component; install it alongside this one.
 | `topic.scss` | Topic max-widths and body width (full width, no side timeline and no topic chrome below the title — category and tags, post meta and menu, footer buttons, suggested topics — when the post wraps its content in `[wrap=full-screen]…[/wrap]`) |
 | `_topic-list.scss` | Topic-list density, docs last-visit marker, tags hidden from lists |
 | `categories-view.scss` | Category boxes and title headers |
-| `nav-scroller.scss` | Scrollable topic nav strip with minimal chevron arrows outside the pills, layered above the posts it scrolls over; keeps the glosario/wiki nav items off category and tag lists |
+| `nav-scroller.scss` | Pill look for the topic nav, over core's own scroller and arrows; keeps the glosario/wiki nav items off category and tag lists |
 | `mermaid.scss` | Mermaid diagrams scale to the post width instead of their intrinsic size |
 | `ai-bot.scss` | Thumbs up/down instead of like/flag inside AI bot conversations, with no reaction picker or counts; frameless AI artifacts fill their full embed height instead of scrolling inside a 1000px frame |
 | `mobile-stuff.scss` | Responsive font sizes, sidebar backgrounds, docs categories on mobile, one top row with a single back in full-page chat |
@@ -80,11 +80,6 @@ hidden still shows up in the post.
 - **`checklist-strike.js`** — strikes the label of a ticked inline `[x]` (core's checklist
   plugin) by wrapping it in core's own `span.chcklst-stroked`. CSS alone cannot: the label
   is a bare text node and lines are `<br>`-separated inside one paragraph.
-- **`nav-scroller.js`** — wraps `#navigation-bar` in a horizontal scroller with edge
-  arrows (YouTube-style topic nav), merged in from the standalone "youtube style menu
-  scrollable" component so the two stop fighting over `.navigation-container` and the
-  `navigation-bar-dropdown-mode` transformer. **Uninstall that component** after
-  deploying this. Styles in `scss/nav-scroller.scss`.
 - **`user-nav-sidebar.js`** — keeps the user sidebar on profiles, which core removed
   (discourse#47995): registers the panel in `lib/user-nav-sidebar.js`, core's own code plus
   "drafts" in the profile section, and swaps the sidebar to it on user routes. It relies on
