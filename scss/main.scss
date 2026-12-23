@@ -254,10 +254,20 @@ body:not(.has-full-page-chat, .wizard) {
   }
 }
 
-// Sidebar new topic full width button
+// Sidebar new topic full width button, in line with the chat button under it
 .sidebar-new-topic-button__wrapper {
-  margin-bottom: 0.3rem;
-  width: 93% !important;
+  margin: var(--space-2) var(--space-2) 0;
+  width: calc(100% - var(--space-2) * 2) !important;
+
+  // Horizon's scroll fade would wash over the chat button, which has its own
+  &:has(~ .sidebar-chat-toggle--top)::after {
+    display: none;
+  }
+
+  .sidebar-hamburger-dropdown & {
+    margin-inline: 0;
+    width: 100% !important;
+  }
 }
 
 .sidebar-wrapper .sidebar-sections {
@@ -453,7 +463,7 @@ body.category .navigation-controls,
   padding-top: 0;
 }
 
-// Chat is toggled from the sidebar footer instead (api-initializers/sidebar-chat-toggle.gjs)
+// Chat is toggled from our own button instead (api-initializers/sidebar-chat-toggle.gjs)
 // — including the "forum" one shown in full-page chat, which the toggle also covers
 .sidebar__panel-switch-button[data-key="chat"],
 .has-full-page-chat .sidebar__panel-switch-button {
@@ -466,7 +476,8 @@ body.category .navigation-controls,
   display: none;
 }
 
-// The toggle takes the footer's free width, beside the light/dark selector
+// In the footer (docs, profile, admin) it takes the free width, beside the light/dark
+// selector
 .sidebar-footer-actions:has(.sidebar-chat-toggle) {
   display: flex;
   flex: 1;
@@ -474,7 +485,7 @@ body.category .navigation-controls,
   gap: var(--space-2);
 }
 
-// The bot's "new question" lives in the sidebar footer (sidebar-chat-toggle.gjs)
+// The bot's "new question" is ours (sidebar-chat-toggle.gjs)
 .sidebar-container .ai-new-question-button__wrapper,
 .sidebar-hamburger-dropdown .ai-new-question-button__wrapper {
   display: none;
@@ -499,6 +510,65 @@ body.category .navigation-controls,
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+  }
+}
+
+// On top of the forum and bot sidebars: outlined in the accent, so it stands out from the
+// links without competing with the solid "new topic" above it. As wide as the footer.
+.sidebar-chat-toggle.sidebar-chat-toggle--top {
+  flex: none;
+  box-sizing: border-box;
+  width: calc(100% - var(--space-2) * 2);
+  margin: var(--space-2) var(--space-2) 0;
+  border: 1px solid var(--accent-color);
+  background: var(--secondary);
+  color: var(--primary);
+  font-weight: 600;
+
+  .d-icon {
+    color: var(--accent-color);
+  }
+
+  // Inside the pill: on its corner it hung off the curve
+  .chat-channel-unread-indicator {
+    top: 50%;
+    right: var(--space-3);
+    border-color: var(--secondary);
+    transform: translateY(-50%);
+  }
+
+  // The links fade out under it on scroll; as tall as the list's top padding, so it
+  // never touches the first one at rest
+  &::after {
+    content: "";
+    position: absolute;
+    inset: calc(100% + 1px) 0 auto;
+    z-index: 1;
+    height: var(--space-2);
+    background: linear-gradient(var(--d-sidebar-background), transparent);
+    pointer-events: none;
+  }
+
+  &:focus-visible,
+  &.sidebar-chat-toggle--active {
+    background: var(--d-sidebar-active-background);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--d-sidebar-active-background);
+    }
+  }
+
+  // The phone's dropdown pads its sections on the sides but not on top, and scrolls
+  // whole, so there is nothing to fade
+  .sidebar-hamburger-dropdown & {
+    width: 100%;
+    margin: var(--space-2) 0;
+
+    &::after {
+      display: none;
     }
   }
 }

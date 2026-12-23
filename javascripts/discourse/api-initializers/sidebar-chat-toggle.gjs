@@ -5,13 +5,16 @@ import { apiInitializer } from "discourse/lib/api";
 import DButton from "discourse/ui-kit/d-button";
 import ChatHeaderIconUnreadIndicator from "discourse/plugins/chat/discourse/components/chat/header/icon/unread-indicator";
 
-// Chat toggle next to the light/dark selector, replacing the sidebar's "chat" panel
+// Chat toggle at the top of the forum sidebar, replacing the sidebar's "chat" panel
 // switch button (hidden in main.scss). Opening mirrors core's header chat icon
 // (chat/header/icon.gjs), so drawer vs full page follows the user's preference;
 // unlike that icon, a second press closes the drawer instead of going full page.
 //
-// In the AI bot's panel it gives way to the bot's "new question", moved here from the
-// top of the sidebar (hidden in main.scss), where it stacked under "back".
+// In the AI bot's panel it gives way to the bot's "new question", drawn here instead of
+// by the plugin (hidden in main.scss) so both match, under "back".
+//
+// The other panels (docs, profile, admin) open with their own "back" and search, so
+// there it stays in the footer, next to the light/dark selector.
 class SidebarChatToggle extends Component {
   @service appEvents;
   @service chat;
@@ -40,6 +43,12 @@ class SidebarChatToggle extends Component {
       .filter(Boolean)
       .map((id) => channels.find((channel) => channel.chatableId === id))
       .find(Boolean);
+  }
+
+  // Rendered in both places; each copy shows only in the panels it is for
+  get inPlace() {
+    const onTop = this.inAiPanel || this.sidebarState.showMainPanel;
+    return onTop === !!this.args.top;
   }
 
   get inAiPanel() {
@@ -109,33 +118,39 @@ class SidebarChatToggle extends Component {
   }
 
   <template>
-    {{#if this.inAiPanel}}
-      {{#if this.currentUser}}
-        <DButton
-          class="btn-default sidebar-chat-toggle"
-          @action={{this.newQuestion}}
-          @icon="plus"
-          @label="discourse_ai.ai_bot.conversations.new"
-        />
-      {{/if}}
-    {{else if this.showChatToggle}}
-      <DButton
-        class="btn-default sidebar-chat-toggle
-          {{if this.isActive 'sidebar-chat-toggle--active'}}"
-        @action={{this.toggleChat}}
-        @icon="d-chat"
-        @label="chat.title_capitalized"
-        @title={{if this.isActive "chat.close" "chat.title_capitalized"}}
-      >
-        {{! counts and the user's indicator preference are read by the component itself;
-      it reads currentUser.user_option, so anonymous visitors don't get it }}
+    {{#if this.inPlace}}
+      {{#if this.inAiPanel}}
         {{#if this.currentUser}}
-          <ChatHeaderIconUnreadIndicator />
+          <DButton
+            class="btn-default sidebar-chat-toggle
+              {{if @top 'sidebar-chat-toggle--top'}}"
+            @action={{this.newQuestion}}
+            @icon="plus"
+            @label="discourse_ai.ai_bot.conversations.new"
+          />
         {{/if}}
-      </DButton>
+      {{else if this.showChatToggle}}
+        <DButton
+          class="btn-default sidebar-chat-toggle
+            {{if this.isActive 'sidebar-chat-toggle--active'}}
+            {{if @top 'sidebar-chat-toggle--top'}}"
+          @action={{this.toggleChat}}
+          @icon="d-chat"
+          @label="chat.title_capitalized"
+          @title={{if this.isActive "chat.close" "chat.title_capitalized"}}
+        >
+          {{! counts and the user's indicator preference are read by the component itself;
+      it reads currentUser.user_option, so anonymous visitors don't get it }}
+          {{#if this.currentUser}}
+            <ChatHeaderIconUnreadIndicator />
+          {{/if}}
+        </DButton>
+      {{/if}}
     {{/if}}
   </template>
 }
+
+const TopChatToggle = <template><SidebarChatToggle @top={{true}} /></template>;
 
 export default apiInitializer((api) => {
   // lookup returns undefined when the chat plugin is off. Not userCanChat: anonymous
@@ -144,5 +159,6 @@ export default apiInitializer((api) => {
     return;
   }
 
+  api.renderInOutlet("before-sidebar-sections", TopChatToggle);
   api.renderInOutlet("sidebar-footer-actions", SidebarChatToggle);
 });

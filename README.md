@@ -120,9 +120,10 @@ hidden still shows up in the post.
   (`body.embed-mode`), keeps only reply, flag and (for logged-in users) like in the post
   menu. Notices, time gaps, footer buttons and suggested topics are hidden in `main.scss`,
   and the reply composer opens full width and taller.
-- **`sidebar-chat-toggle.gjs`** — a chat button with an unread indicator next to the
-  light/dark selector in the sidebar footer, replacing the sidebar's chat panel switch.
-  Opens drawer or full page following the user's preference; a second press closes it.
+- **`sidebar-chat-toggle.gjs`** — a chat button with an unread indicator at the top of the
+  forum sidebar ("new question" in the AI bot's), and in the footer of the docs, profile
+  and admin ones. Replaces the sidebar's chat panel switch. Opens drawer or full page
+  following the user's preference; a second press closes it.
 - **`tier-karma.gjs`** — "Tier [karma]" under the name on user cards, profiles and the
   avatar menu: the member's tier and their karma this calendar month, hidden when 0.
   Reads `nautas_tier` and `nautas_monthly_karma` from Power Tools Nautas; the menu
