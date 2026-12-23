@@ -481,8 +481,7 @@ body.category .navigation-controls,
   display: none;
 }
 
-// In the footer (docs, profile, admin) it takes the free width, beside the light/dark
-// selector
+// In the footer it takes the free width, beside the light/dark selector
 .sidebar-footer-actions:has(.sidebar-chat-toggle) {
   display: flex;
   flex: 1;
@@ -519,8 +518,8 @@ body.category .navigation-controls,
   }
 }
 
-// On top of the forum and bot sidebars: outlined in the accent, so it stands out from the
-// links without competing with the solid "new topic" of the lists. As wide as the footer.
+// The bot's "new question", on top of its sidebar: outlined in the accent, so it stands
+// out from the links. As wide as the footer.
 .sidebar-chat-toggle.sidebar-chat-toggle--top {
   flex: none;
   box-sizing: border-box;
@@ -535,28 +534,7 @@ body.category .navigation-controls,
     color: var(--accent-color);
   }
 
-  // Inside the pill: on its corner it hung off the curve
-  .chat-channel-unread-indicator {
-    top: 50%;
-    right: var(--space-3);
-    border-color: var(--secondary);
-    transform: translateY(-50%);
-  }
-
-  // The links fade out under it on scroll; as tall as the list's top padding, so it
-  // never touches the first one at rest
-  &::after {
-    content: "";
-    position: absolute;
-    inset: calc(100% + 1px) 0 auto;
-    z-index: 1;
-    height: var(--space-2);
-    background: linear-gradient(var(--d-sidebar-background), transparent);
-    pointer-events: none;
-  }
-
-  &:focus-visible,
-  &.sidebar-chat-toggle--active {
+  &:focus-visible {
     background: var(--d-sidebar-active-background);
   }
 
@@ -566,16 +544,17 @@ body.category .navigation-controls,
     }
   }
 
-  // The phone's dropdown pads its sections on the sides but not on top, and scrolls
-  // whole, so there is nothing to fade
+  // The phone's dropdown pads its sections on the sides but not on top
   .sidebar-hamburger-dropdown & {
     width: 100%;
     margin: var(--space-2) 0;
-
-    &::after {
-      display: none;
-    }
   }
+}
+
+// The links fade out under it on scroll. A mask on the list, as tall as its top padding:
+// a gradient over the list also covered the button's bottom edge.
+.sidebar-wrapper .sidebar-chat-toggle--top ~ .sidebar-sections {
+  mask-image: linear-gradient(transparent, #000 var(--space-2));
 }
 
 // Chat and bot "back" (chat-sidebar-back.gjs): sticky like the panel headers' row above,
@@ -1663,6 +1642,14 @@ tbody tr {
 
 body.doc-simple-mode .topic-post[data-post-number="1"] .cooked {
   padding-top: revert-rule;
+}
+
+// Docs read as pages, not posts: no author, group, wiki badge or date on the document.
+// Its comments keep theirs, also when expanded under it. The class is the documentation plugin's.
+body.doc-simple-mode
+  .topic-post[data-post-number="1"]
+  :is(.topic-meta-data, .topic-avatar):not(.embedded-posts *) {
+  display: none;
 }
 
 // Tag filter off in the breadcrumbs of the hide_tag_filter_categories setting

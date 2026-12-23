@@ -116,9 +116,9 @@ marcada y después oculta igual aparece en el post.
   (`body.embed-mode`), deja en el menú del post solo responder, denunciar y (con sesión
   iniciada) me gusta. Avisos, saltos de tiempo, botones del pie y temas sugeridos se ocultan
   en `main.scss`, y el editor de respuesta se abre a todo el ancho y más alto.
-- **`sidebar-chat-toggle.gjs`**: un botón de chat con indicador de no leídos arriba en la
-  barra lateral del foro («nueva pregunta» en la del bot de IA), y en el pie de las de
-  documentación, perfil y administración. Reemplaza al botón que cambia al panel de chat.
+- **`sidebar-chat-toggle.gjs`**: un botón de chat con indicador de no leídos junto al
+  selector claro/oscuro en el pie de la barra lateral («nueva pregunta» arriba en la del
+  bot de IA). Reemplaza al botón que cambia al panel de chat.
   Abre el cajón o la página completa según la preferencia del usuario; una segunda
   pulsación lo cierra.
 - **`tier-karma.gjs`**: «Tier [karma]» bajo el nombre en las tarjetas de usuario, los

@@ -5,16 +5,13 @@ import { apiInitializer } from "discourse/lib/api";
 import DButton from "discourse/ui-kit/d-button";
 import ChatHeaderIconUnreadIndicator from "discourse/plugins/chat/discourse/components/chat/header/icon/unread-indicator";
 
-// Chat toggle at the top of the forum sidebar, replacing the sidebar's "chat" panel
+// Chat toggle next to the light/dark selector, replacing the sidebar's "chat" panel
 // switch button (hidden in main.scss). Opening mirrors core's header chat icon
 // (chat/header/icon.gjs), so drawer vs full page follows the user's preference;
 // unlike that icon, a second press closes the drawer instead of going full page.
 //
 // In the AI bot's panel it gives way to the bot's "new question", drawn here instead of
-// by the plugin (hidden in main.scss) so both match, under "back".
-//
-// The other panels (docs, profile, admin) open with their own "back" and search, so
-// there it stays in the footer, next to the light/dark selector.
+// by the plugin (hidden in main.scss), at the top of the sidebar under "back".
 class SidebarChatToggle extends Component {
   @service appEvents;
   @service chat;
@@ -45,10 +42,9 @@ class SidebarChatToggle extends Component {
       .find(Boolean);
   }
 
-  // Rendered in both places; each copy shows only in the panels it is for
+  // Rendered in both places; the top copy is only for the bot's panel
   get inPlace() {
-    const onTop = this.inAiPanel || this.sidebarState.showMainPanel;
-    return onTop === !!this.args.top;
+    return this.inAiPanel === !!this.args.top;
   }
 
   get inAiPanel() {
@@ -122,8 +118,7 @@ class SidebarChatToggle extends Component {
       {{#if this.inAiPanel}}
         {{#if this.currentUser}}
           <DButton
-            class="btn-default sidebar-chat-toggle
-              {{if @top 'sidebar-chat-toggle--top'}}"
+            class="btn-default sidebar-chat-toggle sidebar-chat-toggle--top"
             @action={{this.newQuestion}}
             @icon="plus"
             @label="discourse_ai.ai_bot.conversations.new"
@@ -132,8 +127,7 @@ class SidebarChatToggle extends Component {
       {{else if this.showChatToggle}}
         <DButton
           class="btn-default sidebar-chat-toggle
-            {{if this.isActive 'sidebar-chat-toggle--active'}}
-            {{if @top 'sidebar-chat-toggle--top'}}"
+            {{if this.isActive 'sidebar-chat-toggle--active'}}"
           @action={{this.toggleChat}}
           @icon="d-chat"
           @label="chat.title_capitalized"
