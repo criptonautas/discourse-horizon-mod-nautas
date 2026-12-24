@@ -495,10 +495,11 @@ body.category .navigation-controls,
   display: none;
 }
 
-.sidebar-chat-toggle {
+.btn.sidebar-chat-toggle {
   position: relative;
   flex: 1;
   justify-content: center;
+  padding-block: 0.35em;
 
   &--active .d-icon {
     color: var(--tertiary);
