@@ -489,7 +489,7 @@ body.category .navigation-controls,
   gap: var(--space-2);
 }
 
-// The bot's "new question" is ours (sidebar-chat-toggle.gjs)
+// The bot's "new question" lives in the sidebar footer (sidebar-chat-toggle.gjs)
 .sidebar-container .ai-new-question-button__wrapper,
 .sidebar-hamburger-dropdown .ai-new-question-button__wrapper {
   display: none;
@@ -519,45 +519,6 @@ body.category .navigation-controls,
   }
 }
 
-// The bot's "new question", on top of its sidebar: outlined in the accent, so it stands
-// out from the links. As wide as the footer.
-.sidebar-chat-toggle.sidebar-chat-toggle--top {
-  flex: none;
-  box-sizing: border-box;
-  width: calc(100% - var(--space-2) * 2);
-  margin: var(--space-2) var(--space-2) 0;
-  border: 1px solid var(--accent-color);
-  background: var(--secondary);
-  color: var(--primary);
-  font-weight: 600;
-
-  .d-icon {
-    color: var(--accent-color);
-  }
-
-  &:focus-visible {
-    background: var(--d-sidebar-active-background);
-  }
-
-  @media (hover: hover) {
-    &:hover {
-      background: var(--d-sidebar-active-background);
-    }
-  }
-
-  // The phone's dropdown pads its sections on the sides but not on top
-  .sidebar-hamburger-dropdown & {
-    width: 100%;
-    margin: var(--space-2) 0;
-  }
-}
-
-// The links fade out under it on scroll. A mask on the list, as tall as its top padding:
-// a gradient over the list also covered the button's bottom edge.
-.sidebar-wrapper .sidebar-chat-toggle--top ~ .sidebar-sections {
-  mask-image: linear-gradient(transparent, #000 var(--space-2));
-}
-
 // Chat and bot "back" (chat-sidebar-back.gjs): sticky like the panel headers' row above,
 // for the phone's dropdown, where it scrolls with the sections.
 .chat-sidebar-back {
@@ -583,6 +544,17 @@ body.category .navigation-controls,
   // The phone's dropdown already pads its sections on the sides.
   .sidebar-hamburger-dropdown & {
     padding-inline: 0;
+  }
+
+  // discourse-ai pads its own "back" (space-6 on top) and hides the toggle: neither here
+  body.has-ai-conversations-sidebar & {
+    .sidebar-sections__back-to-forum {
+      padding: 0;
+    }
+
+    .chat-sidebar-back__spacer {
+      display: inline-flex;
+    }
   }
 }
 
@@ -1886,14 +1858,15 @@ body.category-curso .more-topics__container {
 
 // On a real iPad the header search grows over the other header items (dev tools
 // emulation doesn't reproduce it). Core sizes .floating-search-input at 60% of a
-// flex-grow wrapper, so the cap goes there. 27ch is the NN/g minimum that fits
-// ~90% of queries; go no lower than ~20ch if the header is still crowded.
+// flex-grow wrapper, so the cap goes there, with .d-header to outrank core's 550px.
+// 27ch is the NN/g minimum that fits ~90% of queries; go no lower than ~20ch if the
+// header is still crowded.
 @include viewport.until(xl) {
-  .floating-search-input-wrapper {
+  .d-header .floating-search-input-wrapper {
     min-width: 0;
   }
 
-  .floating-search-input {
+  .d-header .floating-search-input-wrapper .floating-search-input {
     max-width: 27ch;
   }
 }

@@ -11,11 +11,39 @@ html:not(.anon)
   display: inherit !important;
 }
 
-// Fix header with mods
+// Fix header with mods. The panel never gets less than its icons need (as in core), so they
+// can't be pushed into each other.
 .d-header > .wrap .contents {
   grid-template-columns:
     minmax(auto, 1fr) auto minmax(0, calc(var(--d-max-width)))
-    auto minmax(auto, 1fr) !important;
+    auto minmax(max-content, 1fr) !important;
+}
+
+// Narrow windows and small tablets that get the desktop header: discourse-left-side-burger
+// takes it apart there for its phone layout, which has no slot for the anonist icon, so
+// it landed on the sidebar button. Same layout as wider screens.
+@include viewport.between(sm, md) {
+  .desktop-view .d-header {
+    display: flex;
+    padding: 0;
+
+    > .wrap {
+      display: block;
+
+      .contents {
+        display: grid !important;
+      }
+    }
+
+    .panel,
+    .panel > .d-header-icons {
+      display: flex;
+    }
+
+    .extra-info-wrapper {
+      width: 100%;
+    }
+  }
 }
 
 // Logo and anonist icons hidden on mobile
