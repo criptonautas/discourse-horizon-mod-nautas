@@ -88,7 +88,7 @@ hidden still shows up in the post.
   .navigation-container` on category pages (parent category, or `/categories` from a
   top-level one), so it rides Horizon's sticky bar ahead of the breadcrumbs. The target
   comes from the URL path, not the route model; no outlet exists inside that bar, so the
-  insert is a DOM one on page change and is skipped when the bar is absent.
+  insert is a DOM one on page change and is skipped when the bar is absent. Hidden on phones.
 - **`ai-thumbs-down.gjs`** — in AI bot conversations, replaces the flag button with a
   thumbs down that toggles the `-1` reaction (discourse-reactions) instead of opening the
   flag modal. `-1` must be in `discourse_reactions_enabled_reactions`; the component hides it from the picker.
@@ -116,7 +116,7 @@ hidden still shows up in the post.
   menu. Notices, time gaps, footer buttons and suggested topics are hidden in `main.scss`,
   and the reply composer opens full width and taller.
 - **`sidebar-chat-toggle.gjs`** — a chat button with an unread indicator next to the
-  light/dark selector in the sidebar footer ("new question" at the top of the AI bot's
+  light/dark selector in the sidebar footer ("new question" in the AI bot's
   sidebar). Replaces the sidebar's chat panel switch. Opens drawer or full page
   following the user's preference; a second press closes it.
 - **`tier-karma.gjs`** — "Tier [karma]" under the name on user cards, profiles and the

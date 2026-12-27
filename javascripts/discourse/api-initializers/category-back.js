@@ -86,8 +86,8 @@ function place() {
   link.className = LINK_CLASS;
   link.setAttribute("href", href);
 
-  // Arrow and word as separate elements so the sticky bar can drop the word on a
-  // phone and keep the arrow (scss/categories-view.scss). Built node by node with
+  // Arrow and word as separate elements, spaced in scss/categories-view.scss.
+  // Hidden on phones there too. Built node by node with
   // textContent — never innerHTML — so the translation cannot carry markup.
   const arrow = document.createElement("span");
   arrow.className = `${LINK_CLASS}__arrow`;

@@ -89,7 +89,7 @@ marcada y después oculta igual aparece en el post.
   .navigation-container` en las páginas de categoría (categoría padre, o `/categories` desde una
   de primer nivel), de modo que viaja en la barra fija de Horizon antes de las migas de pan. El destino
   sale de la ruta de la URL, no del modelo de la ruta; no existe outlet dentro de esa barra, así que
-  la inserción es en el DOM al cambiar de página y se omite cuando la barra no está.
+  la inserción es en el DOM al cambiar de página y se omite cuando la barra no está. Oculto en teléfonos.
 - **`ai-thumbs-down.gjs`**: en las conversaciones con bots de IA, reemplaza el botón de
   denuncia por un pulgar abajo que alterna la reacción `-1` (discourse-reactions) en vez
   de abrir el modal de denuncia. `-1` debe estar en `discourse_reactions_enabled_reactions`; el componente lo oculta del selector.
@@ -117,7 +117,7 @@ marcada y después oculta igual aparece en el post.
   iniciada) me gusta. Avisos, saltos de tiempo, botones del pie y temas sugeridos se ocultan
   en `main.scss`, y el editor de respuesta se abre a todo el ancho y más alto.
 - **`sidebar-chat-toggle.gjs`**: un botón de chat con indicador de no leídos junto al
-  selector claro/oscuro en el pie de la barra lateral («nueva pregunta» arriba en la del
+  selector claro/oscuro en el pie de la barra lateral («nueva pregunta» en la del
   bot de IA). Reemplaza al botón que cambia al panel de chat.
   Abre el cajón o la página completa según la preferencia del usuario; una segunda
   pulsación lo cierra.

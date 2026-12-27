@@ -227,14 +227,15 @@ body:not(.navigation-topics) {
   }
 }
 
-// On phones with f-nav the bar is a floating card over the tabs
-// (f-nav-for-mobile-nautas): the card is the frame, so the views drop theirs, the
-// current one outlined in the accent like a selected category card, and the menus open
+// On phones with f-nav the bar is a pill floating over the tabs
+// (f-nav-for-mobile-nautas): the pill is the frame, so the views drop theirs, the
+// current one a smaller pill outlined in the accent, and the menus open
 // upward, away from the screen's bottom edge.
 @include viewport.until(sm) {
   body:has(.f-nav) .list-controls {
     .navigation-container .nav-pills > li > a {
       border-color: transparent;
+      border-radius: 999px !important;
       background: transparent;
       color: var(--primary-very-high);
     }
