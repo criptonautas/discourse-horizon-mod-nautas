@@ -1,4 +1,3 @@
-import { schedule } from "@ember/runloop";
 import { themePrefix } from "virtual:theme";
 import { apiInitializer } from "discourse/lib/api";
 import { iconHTML } from "discourse/lib/icon-library";
@@ -20,11 +19,10 @@ import { i18n } from "discourse-i18n";
 // no second copy. If no instance is found on the canvas (plugin changed), the overlay
 // falls back to the bitmap as an image rather than nothing.
 //
-// onPageChange + afterRender rather than decorateCookedElement: the pattern the rest
-// of this theme relies on (see checklist-strike.js). enhance() skips charts it has
-// already wrapped, so re-running costs a querySelectorAll. The canvas is awaited
-// because the plugin renders it asynchronously, after the cooked HTML is in place.
-const CHART_SELECTOR = ".cooked .discourse-chart";
+// decorateCookedElement, not onPageChange: posts also render on scroll and after an
+// edit. The canvas is awaited because the plugin renders it asynchronously, after the
+// cooked HTML is in place.
+const CHART_SELECTOR = ".discourse-chart";
 const HOST_CLASS = "chart-fullscreen-host";
 const FULLSCREEN_EXTRA = 4;
 
@@ -143,7 +141,14 @@ function enlargedConfig(config) {
   };
 }
 
+let closeOverlay;
+
 async function openOverlay(canvas, title) {
+  if (closeOverlay) {
+    return;
+  }
+  const opener = document.activeElement;
+
   const overlay = document.createElement("div");
   overlay.className = "chart-fullscreen";
   overlay.setAttribute("role", "dialog");
@@ -160,13 +165,22 @@ async function openOverlay(canvas, title) {
   const onKey = (event) => {
     if (event.key === "Escape") {
       remove();
+    } else if (event.key === "Tab") {
+      // The close button is the only control: focus stays on it.
+      event.preventDefault();
+      close.focus();
     }
   };
+  let removed = false;
   const remove = () => {
+    removed = true;
+    closeOverlay = null;
     document.removeEventListener("keydown", onKey);
     fullChart?.destroy();
     overlay.remove();
+    opener?.focus();
   };
+  closeOverlay = remove;
 
   close.addEventListener("click", remove);
   overlay.addEventListener("click", (event) => {
@@ -177,7 +191,16 @@ async function openOverlay(canvas, title) {
   });
   document.addEventListener("keydown", onKey);
 
-  const Chart = await loadChartJS();
+  let Chart;
+  try {
+    Chart = await loadChartJS();
+  } catch (error) {
+    remove();
+    throw error;
+  }
+  if (removed) {
+    return;
+  }
   const source = Chart.getChart(canvas);
 
   if (source) {
@@ -263,9 +286,12 @@ function enhance(chart) {
 }
 
 export default apiInitializer((api) => {
-  api.onPageChange(() => {
-    schedule("afterRender", () => {
-      document.querySelectorAll(CHART_SELECTOR).forEach(enhance);
-    });
-  });
+  api.decorateCookedElement(
+    (cooked) => cooked.querySelectorAll(CHART_SELECTOR).forEach(enhance),
+    { onlyStream: true }
+  );
+  // As the reader leaves, not once the next page has loaded
+  api.container
+    .lookup("service:router")
+    .on("routeWillChange", () => closeOverlay?.());
 });
