@@ -28,7 +28,7 @@ class SidebarChatToggle extends Component {
   // the client already knows: those the user follows, or all public ones for anonymous.
   get categoryChannel() {
     const category = this.router.currentRouteName?.startsWith("topic.")
-      ? this.router.currentRoute.attributes?.category
+      ? this.router.currentRoute.parent?.attributes?.category // the topic is the parent's
       : this.discovery.category;
     if (!category) {
       return;

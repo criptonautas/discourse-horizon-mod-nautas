@@ -38,7 +38,10 @@ export default apiInitializer((api) => {
         scrollLock(false);
       }
     } else if (!active && sidebarState.forcingSidebarPanel === USER_NAV_PANEL) {
-      sidebarState.setPanel(MAIN_PANEL);
+      // Chat, docs and the like have set their own panel by now
+      if (sidebarState.currentPanelKey === USER_NAV_PANEL) {
+        sidebarState.setPanel(MAIN_PANEL);
+      }
       sidebarState.isForcingSidebar = false;
       sidebarState.forcingSidebarPanel = null;
     }

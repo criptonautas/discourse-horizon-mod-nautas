@@ -192,6 +192,12 @@ body:not(.has-sidebar-page) #main-outlet-wrapper {
 @include viewport.until(xl) {
   body.has-sidebar-page .tc-right-sidebar {
     display: none;
+
+    // Right Sidebar Blocks narrows the list for its column: give the room back.
+    + #list-area {
+      float: none;
+      width: 100%;
+    }
   }
 }
 
@@ -490,9 +496,10 @@ body.category .navigation-controls,
   gap: var(--space-2);
 }
 
-// The bot's "new question" lives in the sidebar footer (sidebar-chat-toggle.gjs)
-.sidebar-container .ai-new-question-button__wrapper,
-.sidebar-hamburger-dropdown .ai-new-question-button__wrapper {
+// The bot's "new question" lives in the sidebar footer (sidebar-chat-toggle.gjs), which
+// needs the chat plugin: without it the bot keeps its own button.
+:is(.sidebar-container, .sidebar-hamburger-dropdown):has(.sidebar-chat-toggle)
+  .ai-new-question-button__wrapper {
   display: none;
 }
 
