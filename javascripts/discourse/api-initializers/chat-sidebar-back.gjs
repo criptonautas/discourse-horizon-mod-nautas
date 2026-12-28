@@ -58,7 +58,7 @@ class SidebarBack extends Component {
     {{#if this.href}}
       <div class="chat-sidebar-back">
         <BackToForum @href={{this.href}} />
-        {{! Core's row pairs "back" with this button, whose baseline places it; a hidden
+        {{! Core's row pairs "back" with this button, whose height sets the row; a hidden
         copy gives our row the same height and position. }}
         <DButton
           class="btn-transparent sidebar-toggle-all-sections chat-sidebar-back__spacer"

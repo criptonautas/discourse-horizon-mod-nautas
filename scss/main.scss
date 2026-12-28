@@ -427,7 +427,8 @@ body.category .navigation-controls,
   top: 0;
   z-index: 1;
   flex-shrink: 0;
-  padding-top: 0.5rem;
+  align-items: center; // core lines up baselines, which left "Back" on the bottom edge
+  padding-block: 0.25rem;
   background: var(--d-sidebar-background);
 }
 
@@ -463,7 +464,7 @@ body.category .navigation-controls,
 }
 
 // A sticky row stops below its scroller's top padding, which showed as a gap above
-// "Back" on scroll: the row above carries that 0.5rem (another component's value).
+// "Back" on scroll: the row above has its own padding.
 .sidebar-wrapper .sidebar-sections:has(> .sidebar-panel-header) {
   padding-top: 0;
 }
@@ -527,15 +528,15 @@ body.category .navigation-controls,
   z-index: 2;
   flex-shrink: 0;
 
-  // The docs/admin row's spacing: its 0.5rem top, and the sections' --space-2 side
-  // (core's --sidebar-section-wrapper-padding), so both backs sit in the same place.
-  padding: 0.5rem var(--space-2) 0;
+  // The docs/admin row's spacing: its 0.25rem above and below, and the sections'
+  // --space-2 side (core's --sidebar-section-wrapper-padding), so both sit in the same place.
+  padding: 0.25rem var(--space-2);
   background: var(--d-sidebar-background);
 
   // Core's .sidebar-panel-header__row, with its hidden toggle (chat-sidebar-back.gjs)
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
 
   &__spacer {
     visibility: hidden;
