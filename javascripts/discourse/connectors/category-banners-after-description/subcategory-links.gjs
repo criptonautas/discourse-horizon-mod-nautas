@@ -4,7 +4,8 @@ import categoryListSubcategories from "discourse/helpers/category-list-subcatego
 import { categoryBadgeHTML } from "discourse/ui-kit/helpers/d-category-link";
 
 // The subcategories inside the category banner (discourse-category-banners), under the
-// description: a row on wide screens, pills on phones (scss/categories-view.scss). Replaces core's subcategory boxes, whose fixed grid
+// description: a row on wide screens, a list with each description on phones
+// (scss/categories-view.scss). Replaces core's subcategory boxes, whose fixed grid
 // left gaps with fewer than four. Same subcategories as those boxes (page "category").
 export default class SubcategoryLinks extends Component {
   get subcategories() {
@@ -25,6 +26,11 @@ export default class SubcategoryLinks extends Component {
         {{#each this.subcategories as |category|}}
           <a class="subcategory-links__item" href={{category.url}}>
             {{this.badge category}}
+            {{#if category.descriptionPlainText}}
+              <span class="subcategory-links__description">
+                {{category.descriptionPlainText}}
+              </span>
+            {{/if}}
           </a>
         {{/each}}
       </nav>

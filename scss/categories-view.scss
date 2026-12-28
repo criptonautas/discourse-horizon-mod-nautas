@@ -112,8 +112,8 @@ div[class*="category-title-header"]
 }
 
 // Subcategory links in the banner (connectors/category-banners-after-description), in
-// place of core's subcategory boxes, under the description: pills on phones, a row of
-// columns split by hairlines on wider screens.
+// place of core's subcategory boxes, under the description: a list with each description
+// on phones, a row of columns split by hairlines on wider screens.
 .navigation-category:has(.subcategory-links) {
   .category-boxes,
   .category-boxes-with-topics {
@@ -123,9 +123,7 @@ div[class*="category-title-header"]
 
 .subcategory-links {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
+  flex-direction: column;
   margin-top: 1.25rem;
 }
 
@@ -134,14 +132,8 @@ div[class*="category-title-header"]
 div[class*="category-title-header"]
   .subcategory-links
   a.subcategory-links__item {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  padding: 0.25rem 0.85rem 0.25rem 0.25rem; // the icon tile sits close to the pill's edge
-  // The cards' fill and Horizon's card border: --secondary and --primary-200 all but
-  // vanished on the light banner.
-  border: 1px solid var(--primary-300);
-  border-radius: 999px;
-  background: var(--d-content-background);
   color: var(--primary);
   text-decoration: none;
 
@@ -162,17 +154,65 @@ div[class*="category-title-header"]
   // subcategories and share their parent's colour.
   .badge-category__wrapper .badge-category .d-icon {
     box-sizing: border-box;
-    width: 1.6rem; // larger and the three pills of a phone stop sharing a row
-    height: 1.6rem;
-    padding: 0.35rem;
-    border-radius: 50%;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0.5rem;
+    border-radius: var(--d-border-radius-large);
     background: var(--category-tile-bg, var(--primary-very-low));
     color: var(--primary-high);
   }
 
   .badge-category__name {
     color: var(--primary);
-    font-weight: 600;
+    font-weight: 700;
+  }
+
+  // A row per subcategory: name over a one-line description, the icon centred on both.
+  @include viewport.until(sm) {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 0.6rem 0;
+    padding-inline-start: 2.65rem; // the icon tile and its gap
+    border-top: 1px solid var(--primary-300);
+    text-align: start;
+
+    &::after {
+      content: "\203a" / "";
+      grid-area: 1 / 2 / span 2;
+      padding-inline-start: 0.5rem;
+      color: var(--primary-medium);
+      font-size: var(--font-up-3);
+    }
+
+    // Core positions the badge; the icon has to escape it to the row.
+    .badge-category__wrapper,
+    .badge-category {
+      position: static;
+    }
+
+    .badge-category__wrapper
+      .badge-category
+      > :first-child:not(.badge-category__name) {
+      position: absolute;
+      inset-inline-start: 0;
+      top: calc(50% - 1rem);
+      width: 2rem;
+      height: 2rem;
+      padding: 0.4rem;
+    }
+  }
+}
+
+.subcategory-links__description {
+  grid-row: 2;
+  color: var(--primary-high);
+  font-size: var(--font-down-1);
+
+  @include ellipsis;
+
+  @include viewport.from(sm) {
+    display: none;
   }
 }
 
@@ -185,9 +225,7 @@ div[class*="category-title-header"]
   }
 
   .subcategory-links {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 0;
+    flex-direction: row;
     margin-top: 1.5rem;
   }
 
@@ -197,32 +235,13 @@ div[class*="category-title-header"]
     flex: 1 1 0;
     min-width: 0;
     padding: 0.4rem 1.25rem;
-    border: 0;
-    border-radius: 0;
-    background: none;
 
     + .subcategory-links__item {
       border-left: 1px solid var(--primary-low);
     }
 
-    &:hover,
-    &:focus-visible {
-      background: var(--d-hover);
-    }
-
     .badge-category {
       gap: 0.75rem;
-    }
-
-    .badge-category__wrapper .badge-category .d-icon {
-      width: 2.25rem;
-      height: 2.25rem;
-      padding: 0.5rem;
-      border-radius: var(--d-border-radius-large);
-    }
-
-    .badge-category__name {
-      font-weight: 700;
     }
   }
 }
