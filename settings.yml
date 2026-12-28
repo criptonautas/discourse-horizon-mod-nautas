@@ -27,14 +27,14 @@ blocked_sections:
       allowed_groups: []
       categories: [57]
       paths: ""
-      cta_url: "/s"
+      cta_url: "/tickets"
       cta_icon: "ph-dt-ticket"
       hide: false
     - key: "traders"
       allowed_groups: []
       categories: [64, 5, 59]
       paths: "/upcoming-events, /voice/r/lounge"
-      cta_url: "/s"
+      cta_url: "/tickets"
       cta_icon: "ph-dt-ticket"
       hide: false
 
