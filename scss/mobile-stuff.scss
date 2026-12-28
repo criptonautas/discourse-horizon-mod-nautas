@@ -299,3 +299,23 @@ body.f-nav-hidden:not(.archetype-regular,
   text-transform: uppercase;
   color: var(--primary-medium);
 }
+
+// Core's channel list takes the full height and scrolls on its own, which left the
+// direct messages at the bottom or cut off: here both lists scroll as one.
+.c-routes.--channels:has(.chat-dms-below-channels) {
+  overflow-y: auto;
+
+  .channels-list-container {
+    flex-shrink: 0;
+    height: auto;
+    overflow: visible;
+  }
+
+  .chat-dms-below-channels {
+    flex-shrink: 0;
+
+    .chat-channel-name {
+      font-size: var(--font-up-1-rem);
+    }
+  }
+}
