@@ -1709,6 +1709,40 @@ body.horizon-no-tag-filter li:has(.tag-drop) {
   display: none;
 }
 
+// Phones too, where the strip forces its pills on (nav-scroller.scss): only the icons stay
+@include viewport.until(sm) {
+  body:is(.category-wiki, .category-glosario, .category-curso) {
+    .navigation-container .horizontal-overflow-nav {
+      display: none;
+    }
+
+    .navigation-container .navigation-controls {
+      margin-left: auto;
+    }
+
+    // The floating pill (f-nav-for-mobile-nautas) shrinks to them
+    &:has(.f-nav):not(.has-full-page-chat) #main-outlet .list-controls {
+      left: auto;
+    }
+  }
+
+  // Logged out, the summaries switch is the only icon: without it the bar is empty
+  .anon
+    body.horizon-no-gists:is(
+      .category-wiki,
+      .category-glosario,
+      .category-curso
+    ) {
+    .list-controls {
+      display: none;
+    }
+
+    .d-header {
+      border-bottom: 1px solid var(--primary-low);
+    }
+  }
+}
+
 // No borders on top but padding. Docs list only, same reason as the num cells above.
 .topic-list.doc-simple-mode .topic-list-item {
   border-bottom: 0;
