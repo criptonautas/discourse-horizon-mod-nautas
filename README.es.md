@@ -33,6 +33,7 @@ instálalo junto a este.
 | `ghost-cards.scss` | Tarjetas de marcador (bookmark) de Ghost dentro de temas de blog incrustados |
 | `form-templates.scss` | Títulos de checklist y checklist conmutado por desplegable en plantillas de formulario |
 | `avatars.scss` | Anillo fino (1px `--primary-low`) con algo de aire alrededor de la imagen en todos los avatares |
+| `event-card.scss` | La tarjeta de evento: una franja violeta con el día en grande, luego los detalles, y Asistiré como botón principal hasta que la persona responde |
 | `compatibility.scss` | Sobrescrituras que deben aplicarse después de todo lo demás |
 | `not-found.scss` | La ilustración de la página no encontrada: el 404 del blog, un 4 pixelado a cada lado de la máscara de anonist, según el esquema de color |
 

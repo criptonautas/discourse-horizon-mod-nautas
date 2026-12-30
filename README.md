@@ -33,6 +33,7 @@ component; install it alongside this one.
 | `ghost-cards.scss` | Ghost bookmark cards inside embedded blog topics |
 | `form-templates.scss` | Checklist headings and a dropdown-swapped checklist in form templates |
 | `avatars.scss` | Hairline ring (1px `--primary-low`) with a little air around the picture on every avatar |
+| `event-card.scss` | The event card: a violet band with the day in large type, then the details, with Going as the main button until the person answers |
 | `compatibility.scss` | Overrides that must land after everything else |
 | `not-found.scss` | The page-not-found illustration: the blog's 404, a pixel 4 either side of anonist's mask, following the colour scheme |
 

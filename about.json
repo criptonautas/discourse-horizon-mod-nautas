@@ -1,6 +1,6 @@
 {
   "name": "Horizon Mods Nautas",
-  "description": "Criptonautas customizations on top of Horizon: styling, docs categories, gated sidebar, Ghost embeds, chat and karma in the menus, AI artifacts and our 404.",
+  "description": "Criptonautas customizations on top of Horizon: styling, docs categories, gated sidebar, Ghost embeds, chat and karma in the menus, AI artifacts, event cards and our 404.",
   "authors": "satonotdead",
   "about_url": "https://github.com/criptonautas/discourse-horizon-mod-nautas",
   "license_url": "https://github.com/criptonautas/discourse-horizon-mod-nautas/blob/main/LICENSE",

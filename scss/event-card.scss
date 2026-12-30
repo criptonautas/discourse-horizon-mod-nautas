@@ -1,0 +1,222 @@
+// Event card of core's discourse-events plugin (posts, oneboxes, calendar popover, composer
+// preview): a violet band with the day in large type, then the details, then the answer.
+
+@mixin event-card-narrow {
+  // The popover sizes itself to its content, so it is no container; the viewport covers it
+  @include viewport.until(sm) {
+    @content;
+  }
+
+  @container post-event (width < 30rem) {
+    @content;
+  }
+}
+
+.discourse-post-event .discourse-post-event-widget {
+  --event-card-inset: 1.5em;
+
+  @include event-card-narrow {
+    --event-card-inset: 1em;
+  }
+
+  .cooked &,
+  .discourse-post-event-onebox &,
+  .discourse-post-event--preview & {
+    border: 1px solid var(--primary-low);
+    border-radius: var(--d-border-radius-large);
+    box-shadow: none;
+  }
+
+  > .event-image:not(.--side) {
+    padding: 0;
+
+    img {
+      // Another component rounds images in posts with a more specific selector
+      border-radius: 0 !important;
+    }
+  }
+
+  .event-header {
+    align-items: center;
+    padding: 1.4em var(--event-card-inset);
+    background: color-mix(in srgb, var(--tertiary) 14%, transparent);
+
+    @include event-card-narrow {
+      flex-wrap: wrap;
+      align-items: flex-start;
+      row-gap: 0.7em;
+      padding-block: 1em;
+    }
+  }
+
+  > .event-image.--side {
+    margin: 1.4em 0 0.75em var(--event-card-inset);
+
+    @include event-card-narrow {
+      margin: 0;
+    }
+  }
+
+  // A side image floats next to the header, so the band would start halfway across the card
+  &:has(> .event-image.--side) .event-header,
+  &.is-ended .event-header {
+    padding-bottom: 0;
+    background: none;
+  }
+
+  .event-date {
+    align-items: flex-start;
+    width: auto;
+    height: auto;
+    padding-right: 1em;
+    border: 0;
+
+    .day {
+      color: var(--tertiary);
+      font-size: 3em;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    .month {
+      order: 1;
+      color: var(--tertiary);
+      font-size: var(--font-0);
+      text-transform: none;
+    }
+  }
+
+  .event-info {
+    margin-top: 0;
+
+    @include event-card-narrow {
+      flex-basis: 100%;
+      order: 1;
+      margin-right: 0;
+    }
+
+    .name {
+      font-weight: 600;
+      line-height: 1.2;
+      text-wrap: balance;
+
+      @include event-card-narrow {
+        font-size: var(--font-up-1);
+      }
+    }
+
+    .status-and-creators {
+      margin-top: 0.4em;
+      color: var(--primary-high);
+    }
+  }
+
+  .more-dropdown {
+    border-color: transparent;
+    background: none;
+
+    &:hover {
+      background: var(--d-hover);
+    }
+  }
+
+  .event__section {
+    padding: 0.45em var(--event-card-inset);
+
+    &:last-child {
+      padding-bottom: 1.4em;
+    }
+  }
+
+  .event-header + .event__section {
+    padding-top: 1.3em;
+  }
+
+  .event-dates .cooked-date,
+  .event-dates p {
+    font-weight: 700;
+  }
+
+  .event-description,
+  .event-location,
+  .event-url,
+  .event-dates,
+  .event-recurrence,
+  .event-chat-channel,
+  .event-invitees-avatars-container,
+  .event__section.no-rsvp {
+    grid-template-columns: 1.5em minmax(0, 1fr);
+    column-gap: 0.75em;
+  }
+
+  .event-invitees-icon {
+    padding-inline: 0;
+  }
+
+  .event-actions.event-status {
+    justify-content: flex-start;
+    padding-block: 1.1em 1.4em;
+    border-top: 0;
+
+    @include event-card-narrow {
+      gap: 0.5em;
+      padding-block: 0.9em 1em;
+    }
+
+    > *,
+    > .going-button {
+      flex: 0 0 auto;
+
+      @include event-card-narrow {
+        flex: 1 1 auto;
+      }
+    }
+
+    > .going-button {
+      @include event-card-narrow {
+        flex-basis: 100%;
+      }
+    }
+
+    .btn {
+      padding-inline: 1.1em;
+      border-color: var(--primary-low);
+      background: none;
+
+      &:hover {
+        background: var(--d-hover);
+        color: var(--primary);
+      }
+
+      .d-icon {
+        color: inherit;
+      }
+
+      @include event-card-narrow {
+        padding-inline: 0.5em;
+      }
+    }
+
+    > .btn:not(.going-button) {
+      @include event-card-narrow {
+        font-size: var(--font-down-1);
+      }
+    }
+
+    // Going stands out, unless the event is full, until the person answers. Then their
+    // answer does. Core adds status-<answer> to the section, and btn-primary or btn-success
+    // to the chosen button.
+    &:not([class*=" status-"])
+      :is(.btn.going-button, .going-button .btn):enabled,
+    .btn:is(.btn-primary, .btn-success) {
+      border-color: var(--cn-btn);
+      background: var(--cn-btn);
+      color: #fff;
+    }
+  }
+
+  &.is-ended .event-date :is(.month, .day) {
+    color: var(--primary-medium);
+  }
+}
