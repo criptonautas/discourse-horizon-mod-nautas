@@ -24,7 +24,15 @@
   padding: 0.5rem 1rem;
 }
 
+.d-select__content.--kind-select-tag-filter
+  .d-select__option:is([data-value="all-tags"], [data-value="no-tags"]) {
+  color: var(--primary-high);
+  font-size: var(--font-down-1-rem);
+  font-weight: normal;
+}
+
 // Hide descriptions on categories
-.select-kit.combo-box.category-chooser .select-kit-row .category-desc {
+.select-kit.combo-box.category-chooser .select-kit-row .category-desc,
+.d-select__content.--kind-select-category .d-select__option-description {
   display: none;
 }

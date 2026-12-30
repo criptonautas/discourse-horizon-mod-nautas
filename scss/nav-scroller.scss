@@ -194,6 +194,17 @@
   }
 }
 
+.list-controls .navigation-container .d-select__trigger {
+  max-width: none;
+  width: auto;
+
+  .d-select__value,
+  .d-select__presentation {
+    overflow: visible;
+    text-overflow: clip;
+  }
+}
+
 // Pills keep a real height on phones.
 //
 // `height: 100% !important` on the link only works while something above it defines a
@@ -249,7 +260,8 @@ body:not(.navigation-topics) {
     }
 
     .navigation-container .btn-default .d-icon,
-    .navigation-container .select-kit-header .d-icon {
+    .navigation-container .select-kit-header .d-icon,
+    .navigation-container .d-select__trigger .d-icon {
       color: var(--primary-high);
     }
 
